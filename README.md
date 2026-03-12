@@ -1,70 +1,128 @@
-# Getting Started with Create React App
+# Restoran Sipariş Paneli
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Modern ve kullanıcı dostu bir restoran sipariş yönetim sistemi. Çoklu masa desteği, kategori filtreleme ve gerçek zamanlı veri senkronizasyonu ile restoranlar için geliştirilmiş web tabanlı sipariş uygulaması.
 
-## Available Scripts
+## Özellikler
 
-In the project directory, you can run:
+- **Çoklu Masa Yönetimi**: 5 sabit masa + sınırsız yeni masa ekleme
+- **Ürün Yönetimi**: Ürün ekleme, düzenleme, silme
+- **Kategori Sistemi**: Yemek, İçecek, Tatlı kategorileri
+- **Arama & Filtreleme**: Hızlı ürün arama ve kategori bazlı filtreleme
+- **Sipariş Yönetimi**: Masa bazlı sipariş takibi, adet artırma/azaltma
+- **Ödeme Sistemi**: Masa bazlı ödeme alma ve sipariş sıfırlama
+- **Responsive Tasarım**: Mobil, tablet ve desktop uyumlu
+- **Gerçek Zamanlı Veri**: Firebase Firestore entegrasyonu
 
-### `npm start`
+## Teknolojiler
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React.js (Functional Components & Hooks)
+- **UI Framework**: Bootstrap 5 & react-bootstrap
+- **Backend**: Firebase Firestore
+- **Hosting**: Firebase Hosting
+- **Icons**: react-icons
+- **State Management**: React Hooks (useState, useEffect)
+- **Storage**: localStorage (masa verileri)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Kurulum
 
-### `npm test`
+### Gereksinimler
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 veya üzeri)
+- npm veya yarn
+- Firebase hesabı
 
-### `npm run build`
+### Adımlar
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Projeyi klonlayın
+```bash
+git clone <repository-url>
+cd restoran-siparis-paneli
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Bağımlılıkları yükleyin
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Firebase yapılandırması
 
-### `npm run eject`
+`src/firebase/config.js` dosyasını kendi Firebase bilgilerinizle güncelleyin:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```javascript
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Firebase Firestore kurallarını ayarlayın
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Kullanım
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Geliştirme Ortamı
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Uygulama [http://localhost:3000](http://localhost:3000) adresinde açılacaktır.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Production Build
 
-### Code Splitting
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Firebase Deployment
 
-### Analyzing the Bundle Size
+```bash
+firebase deploy --only hosting
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Kullanım Kılavuzu
 
-### Making a Progressive Web App
+1. **Masa Seçimi**: Sağ panelden bir masa seçin veya yeni masa oluşturun
+2. **Ürün Ekleme**: Sol menüden ürünlere "Siparişe Ekle" butonuna tıklayın
+3. **Filtreleme**: Kategori butonları veya arama kutusu ile ürün bulun
+4. **Sipariş Yönetimi**: Masa panelinde adet artırma/azaltma veya silme yapın
+5. **Ödeme**: "Ödeme Al ve Kapat" butonu ile masayı sıfırlayın
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Proje Yapısı
 
-### Advanced Configuration
+```
+src/
+├── components/
+│   ├── AddProductForm.js    # Yeni ürün ekleme formu
+│   ├── MenuList.js          # Ürün listesi ve filtreleme
+│   ├── OrderItem.js         # Sipariş öğesi
+│   ├── OrderPanel.js        # Sipariş paneli (eski)
+│   ├── ProductCard.js       # Ürün kartı
+│   └── TableManager.js      # Masa yönetim paneli
+├── firebase/
+│   └── config.js            # Firebase yapılandırması
+├── App.js                   # Ana uygulama bileşeni
+├── App.css                  # Stil dosyası
+└── index.js                 # Giriş noktası
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Lisans
 
-### Deployment
+MIT
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## İletişim
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Proje Sahibi: Batuhan BAYTUN
